@@ -4,4 +4,5 @@ window.SOHEL_CONFIG = {
   freeExportLimit: 3,
   currency: "INR",
   demoMode: true
+   "supabaseUrl": "postgresql://postgres:j1Y5ZuumDl2Em3Ti@db.tgtkodndazwbgaeixmxo.supabase.co:5432/postgres",
 };
