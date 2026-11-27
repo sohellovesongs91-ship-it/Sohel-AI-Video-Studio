@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <title>Sohel AI Video Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span>Sohel AI <b>Video Studio</b></span></a>
+    <a class="admin-link" href="admin.html">Admin demo ↗</a>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">CREATE • EDIT • EXPORT</span>
+      <h1>अपने आइडिया को <span>वीडियो</span> में बदलें</h1>
+      <p>फोटो, बैकग्राउंड म्यूजिक और कैप्शन के साथ छोटा वीडियो बनाएं।</p>
+      <div class="credits"><span class="dot"></span><span id="creditsText">Free demo: 3 exports बाकी</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <h2>1. फोटो चुनें</h2>
+        <label class="upload" for="imageInput">
+          <span class="upload-icon">＋</span>
+          <b>फोटो अपलोड करें</b>
+          <small>JPG, PNG या WEBP</small>
+          <input id="imageInput" type="file" accept="image/*" multiple>
+        </label>
+        <div id="imageNames" class="file-list">अभी कोई फोटो नहीं चुनी गई।</div>
+
+        <h2 class="spaced">2. बैकग्राउंड म्यूजिक</h2>
+        <label class="field-label" for="audioInput">अपनी ऑडियो फाइल चुनें</label>
+        <input id="audioInput" class="file-input" type="file" accept="audio/*">
+        <audio id="audioPreview" controls hidden></audio>
+        <p class="hint">सिर्फ वही संगीत इस्तेमाल करें जिसके उपयोग की अनुमति आपके पास हो।</p>
+
+        <h2 class="spaced">3. वीडियो टेक्स्ट और सेटिंग</h2>
+        <label class="field-label" for="captionInput">कैप्शन / वीडियो पर दिखने वाला टेक्स्ट</label>
+        <textarea id="captionInput" rows="3" placeholder="यहाँ अपना टेक्स्ट लिखें..."></textarea>
+        <div class="two-cols">
+          <div><label class="field-label" for="durationInput">हर फोटो की अवधि</label>
+            <select id="durationInput"><option value="3">3 सेकंड</option><option value="5" selected>5 सेकंड</option><option value="8">8 सेकंड</option></select>
+          </div>
+          <div><label class="field-label" for="sizeInput">वीडियो आकार</label>
+            <select id="sizeInput"><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option></select>
+          </div>
+        </div>
+        <button id="previewBtn" class="button secondary" type="button">Preview अपडेट करें</button>
+        <button id="exportBtn" class="button primary" type="button">वीडियो बनाएं और डाउनलोड करें</button>
+        <p id="status" class="status" role="status">पहले कम से कम एक फोटो चुनें।</p>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="preview-heading"><h2>वीडियो Preview</h2><span class="live-pill">LIVE PREVIEW</span></div>
+        <div class="preview-frame">
+          <canvas id="previewCanvas" width="720" height="1280"></canvas>
+          <div id="emptyPreview" class="empty-preview"><span>▶</span><b>आपका वीडियो यहाँ दिखेगा</b><small>फोटो चुनने के बाद Preview देखें</small></div>
+        </div>
+        <p class="hint">नोट: यह शुरुआती फोटो-स्लाइडशो निर्माता है। असली Text-to-Video, AI Voice और automatic speech captions के लिए बाद में सुरक्षित AI/backend सेवा जोड़नी होगी।</p>
+      </div>
+    </section>
+    <footer>© <span id="year"></span> Sohel AI Video Studio · Starter version</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
